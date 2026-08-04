@@ -24,7 +24,43 @@ Unlike image and audio steganography, publicly available benchmark datasets for 
 
 ---
 
-# Dataset Statistics
+## Subject Area
+
+**Computer Science** — Cybersecurity, PDF Steganography Detection, and Machine Learning
+
+---
+
+## Specifications Table
+
+| Item | Description |
+|---|---|
+| Subject | Computer Science — Cybersecurity, PDF Steganography Detection, and Machine Learning |
+| Type of data | Table (CSV dataset), figures, and graphs |
+| Data collection | Raw and processed data |
+| Data format | PDF documents; CSV file containing extracted numerical features |
+| Data source | A publicly available PDF testing set (PDF Association Stressful Corpus) was used to generate the dataset. Approximately 32,500 PDFs from six TAR archives were the starting point. After removing corrupted, encrypted, malformed, and duplicate files using Python scripts, about 20,000 valid PDFs remained. Ten thousand of these were selected as the initial collection of valid PDFs. Eight document steganography algorithms and three payload variations were used to create stego variants. Python packages such as NumPy, Pandas, SciPy, and PyPDF2 were used to extract the features. |
+| Data accessibility | Repository name: StegPDF-21: A Feature-Engineered Dataset for PDF Steganography Detection. Data identification number: 10.17632/pfvvrydk96.2. Direct URL to data: [data.mendeley.com/datasets/pfvvrydk96/2](https://data.mendeley.com/datasets/pfvvrydk96/2) |
+
+---
+
+## Data Sources & Repositories
+
+| Resource | Link |
+|---|---|
+| Primary data source repository (PDF Association Stressful Corpus) | [labs.pdfa.org/stressful-corpus](https://labs.pdfa.org/stressful-corpus/) |
+| Feature dataset (Mendeley Data) | [data.mendeley.com/datasets/pfvvrydk96/2](https://data.mendeley.com/datasets/pfvvrydk96/2) |
+| PDF document repository (Zenodo) | [doi.org/10.5281/zenodo.20256786](https://doi.org/10.5281/zenodo.20256786) |
+
+The feature dataset is provided in **CSV format**, where each row corresponds to a PDF document and includes:
+- A unique file identifier (e.g., `PDF_00001`)
+- 21 extracted features
+- A binary class label (`0` = clean PDF, `1` = steganographic PDF)
+
+Each row in the CSV dataset is linked to its corresponding PDF document through this unique file identifier, enabling direct traceability between the feature dataset and the original PDF files. The corresponding clean and steganographic PDF documents are provided separately through the Zenodo repository to facilitate reproducibility, feature verification, and future PDF steganalysis research.
+
+---
+
+## Dataset Statistics
 
 | Property | Value |
 |-----------|------:|
@@ -38,7 +74,7 @@ Unlike image and audio steganography, publicly available benchmark datasets for 
 
 ---
 
-# Repository Structure
+## Repository Structure
 
 ```
 StegPDF-21/
@@ -51,9 +87,9 @@ StegPDF-21/
 
 ---
 
-# Steganographic Techniques
+## Steganographic Techniques
 
-Stego PDF documents were generated using multiple embedding strategies.
+Stego PDF documents were generated using multiple embedding strategies:
 
 - Metadata Hiding
 - Invisible (White) Text Insertion
@@ -66,12 +102,11 @@ Stego PDF documents were generated using multiple embedding strategies.
 
 ---
 
-# Engineered Features
+## Engineered Features
 
 The dataset contains **25 engineered features** extracted from each PDF document.
 
-## Structural Features
-
+### Structural Features
 - File Size
 - Page Count
 - Object Count
@@ -83,51 +118,36 @@ The dataset contains **25 engineered features** extracted from each PDF document
 - Structural Complexity Score
 - Page Object Distribution Entropy
 
----
-
-## Metadata Features
-
+### Metadata Features
 - Metadata Length
 - Metadata Key Count
 - Custom Metadata Key Count
 - Metadata Value Entropy
 
----
-
-## Text Features
-
+### Text Features
 - Zero Width Unicode Density
 - Invisible Text Ratio
 - Character Spacing Deviation
 - Whitespace Run Variance
 - Text-to-Nontext Ratio
 
----
-
-## Comment Features
-
+### Comment Features
 - Comment Object Count
 - Comment Length Ratio
 
----
-
-## Stream Features
-
+### Stream Features
 - Padding Byte Ratio
 
----
-
-## Image Features
-
+### Image Features
 - Image Count
 - Image Entropy Delta
 - Image Size Anomaly
 
 ---
 
-# Feature Extraction
+## Feature Extraction Pipeline
 
-The repository provides an automated feature extraction pipeline.
+The repository provides an automated feature extraction pipeline:
 
 ```
 PDF Document
@@ -156,7 +176,7 @@ CSV Dataset
 
 ---
 
-# Machine Learning Benchmark
+## Machine Learning Benchmark
 
 The dataset was evaluated using representative machine learning classifiers.
 
@@ -164,16 +184,16 @@ The dataset was evaluated using representative machine learning classifiers.
 |------------|---------:|----------:|--------:|---------:|--------:|
 | Logistic Regression | 0.6487 | 0.6459 | 0.6688 | 0.6572 | 0.7111 |
 | Gaussian Naïve Bayes | 0.6024 | 0.6838 | 0.3910 | 0.4975 | 0.6901 |
+| Support Vector Machine | 0.7428 | 0.7685 | 0.6999 | 0.7326 | 0.8239 |
 | Random Forest | 0.7978 | 0.8137 | 0.7761 | 0.7945 | 0.8799 |
 | XGBoost | **0.8109** | 0.8290 | **0.7867** | **0.8073** | 0.8900 |
 | LightGBM | 0.8083 | **0.8302** | 0.7785 | 0.8035 | **0.8922** |
-| Support Vector Machine | *(Coming Soon)* | | | | |
 
 ---
 
-# Evaluation Protocol
+## Evaluation Protocol
 
-The benchmark experiments followed a standardized evaluation protocol.
+The benchmark experiments followed a standardized evaluation protocol:
 
 - Stratified 70:30 Train-Test Split
 - Stratified 5-Fold Cross Validation
@@ -181,7 +201,7 @@ The benchmark experiments followed a standardized evaluation protocol.
 - Median Pruner
 - Independent Test Evaluation
 
-Performance metrics include
+Performance metrics include:
 
 - Accuracy
 - Precision
@@ -191,11 +211,11 @@ Performance metrics include
 
 ---
 
-# Requirements
+## Requirements
 
 Python ≥ 3.10
 
-Required packages
+Required packages:
 
 ```
 numpy
@@ -211,7 +231,7 @@ matplotlib
 seaborn
 ```
 
-Install dependencies
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
@@ -219,23 +239,21 @@ pip install -r requirements.txt
 
 ---
 
-# Usage
+## Usage
 
-## Generate Stego PDFs
+### Generate Stego PDFs
 
 ```bash
 python stego_generation.py
 ```
 
----
-
-## Extract Features
+### Extract Features
 
 ```bash
 python extraction.py
 ```
 
-The extracted features are automatically stored as
+The extracted features are automatically stored as:
 
 ```
 output/features_25_FINAL.csv
@@ -243,9 +261,9 @@ output/features_25_FINAL.csv
 
 ---
 
-# Applications
+## Applications
 
-StegPDF-21 can be used for
+StegPDF-21 can be used for:
 
 - PDF Steganography Detection
 - Machine Learning Research
@@ -258,7 +276,7 @@ StegPDF-21 can be used for
 
 ---
 
-# Citation
+## Citation
 
 If you use this dataset in your research, please cite:
 
@@ -274,7 +292,7 @@ Data in Brief.
 
 ---
 
-# License
+## License
 
 This project is licensed under the **Apache License 2.0**.
 
@@ -282,13 +300,13 @@ See the LICENSE file for details.
 
 ---
 
-# Author
+## Author
 
 **Mohd. Amaan Hamid**
 
 M.Sc. Cyber Security Researcher
 
-Research Interests
+Research Interests:
 
 - PDF Steganography
 - Digital Forensics
@@ -296,12 +314,10 @@ Research Interests
 - Explainable AI
 - Cybersecurity
 
-GitHub
-
-https://github.com/amn2905
+GitHub: [github.com/amn2905](https://github.com/amn2905)
 
 ---
 
-# Acknowledgements
+## Acknowledgements
 
 This dataset was developed to facilitate reproducible research in PDF steganography detection and digital document forensics by providing a standardized benchmark for evaluating machine learning models.
