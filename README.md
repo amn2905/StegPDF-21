@@ -12,9 +12,6 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/amn2905/StegPDF-21"><img src="https://img.shields.io/github/stars/amn2905/StegPDF-21?style=flat-square&color=yellow" alt="GitHub Stars"></a>
-  <a href="https://github.com/amn2905/StegPDF-21/fork"><img src="https://img.shields.io/github/forks/amn2905/StegPDF-21?style=flat-square" alt="GitHub Forks"></a>
-  <a href="https://github.com/amn2905/StegPDF-21/commits/main"><img src="https://img.shields.io/github/last-commit/amn2905/StegPDF-21?style=flat-square" alt="Last Commit"></a>
   <a href="https://github.com/amn2905/StegPDF-21/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=flat-square" alt="License"></a>
 </p>
 
